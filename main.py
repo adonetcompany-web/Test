@@ -32,3 +32,10 @@ def create_user(user: userRequest):
     db.commit()
     db.close()
     return {'message': 'User added!'} 
+
+@app.get('/get_users')
+def get_users():
+    db = sessionlocal()
+    users = db.query(User).all()
+    db.close()
+    return users
